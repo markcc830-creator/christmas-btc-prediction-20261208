@@ -29,6 +29,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(TEXT)
+    # Self-check: the gate is 1-800 chars; verify what was actually written.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == TEXT, "entry.txt does not match the intended text"
+    assert 1 <= len(written) <= 800, "entry.txt outside the 1-800 character gate"
+    print(f"wrote /output/entry.txt ({len(written)} chars)")
 
 
 if __name__ == "__main__":
